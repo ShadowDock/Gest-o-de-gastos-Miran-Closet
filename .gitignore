@@ -1,0 +1,14 @@
+# Backups da loja: são dados reais de cliente e nunca entram no
+# repositório. O backup vive no computador da Amanda e no Drive.
+mirancloset_backup_*.json
+_referencia/tmp/
+
+# Lixo de sistema e de editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Preferências locais do Claude Code (o launch.json fica, é do projeto)
+.claude/settings.local.json

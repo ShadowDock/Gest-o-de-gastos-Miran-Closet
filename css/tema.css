@@ -1,0 +1,26 @@
+/* ============================================================
+   AJUSTES SOBRE O DESIGN SYSTEM
+
+   As cores vivem TODAS no tokens.css. Aqui nao existe hex nenhum:
+   so variaveis. Este arquivo cobre uma unica coisa que faltava no
+   bundle.css: a sidebar tinha os tres estados do menu (normal, hover
+   e ativo) quase identicos, entao o item selecionado nao aparecia.
+
+   O espacamento dos cards voltou a ser o do proprio design system,
+   para bater com a referencia aprovada.
+   ============================================================ */
+
+/* ---------- ESTADOS DO MENU ---------- */
+.mc-nav a {
+  color: var(--ink-muted);
+  transition: background-color .15s, color .15s;
+}
+.mc-nav a:hover {
+  background: color-mix(in srgb, var(--surface-card) 70%, transparent);
+  color: var(--ink);
+}
+.mc-nav a[aria-current="page"] {
+  background: var(--surface-card);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}

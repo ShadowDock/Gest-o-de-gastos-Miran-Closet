@@ -1,0 +1,17 @@
+/* Miran Closet — generated from tokens.json */
+:root,[data-theme="dia"]{--surface-ground:#f7f0ea;--surface-card:#fffcf8;--surface-linen:#efe5da;--surface-sand:#e3d3c3;--logo-ground:#f7f0ea;--line:#e6d9cc;--line-strong:#9a8370;--ink:#261d1a;--ink-muted:#66554b;--brand:#c91016;--brand-hover:#a80d12;--on-brand:#fff8f2;--brand-soft:#f8dfda;--brand-ink:#a30e13;--coral:#ed675e;--contrast:#261d1a;--on-contrast:#fffcf8;--success:#2f6b4f;--success-soft:#dcebdd;--warning:#7a4f00;--warning-soft:#f6e7c4;--danger:#8e1520;--danger-soft:#f8dfda;--on-danger:#fff8f2;--info:#5b3f6b;--info-soft:#ece3f0;--pay-pix:#1f5f5c;--pay-pix-soft:#d9ecea;--pay-debit:#2e4a6b;--pay-debit-soft:#dde5ef;--scrim:rgba(38, 29, 26, 0.42);--shadow-card:0 1px 0 rgba(38, 29, 26, 0.04), 0 10px 24px -16px rgba(38, 29, 26, 0.22);--shadow-pop:0 24px 48px -20px rgba(38, 29, 26, 0.38), 0 2px 6px rgba(38, 29, 26, 0.08);}
+[data-theme="noite"]{--surface-ground:#17110f;--surface-card:#211917;--surface-linen:#2b211e;--surface-sand:#3a2d28;--logo-ground:#f7f0ea;--line:#3e322d;--line-strong:#7c6a60;--ink:#f5ece4;--ink-muted:#bfafa4;--brand:#f0575a;--brand-hover:#f47174;--on-brand:#1b0e0d;--brand-soft:#3d1a1a;--brand-ink:#ff9b96;--coral:#ed675e;--contrast:#f5ece4;--on-contrast:#17110f;--success:#8fd1ae;--success-soft:#1e3329;--warning:#e9be6a;--warning-soft:#3a2c12;--danger:#ff8a84;--danger-soft:#3d1a1a;--on-danger:#1b0e0d;--info:#cdb2e0;--info-soft:#2f2436;--pay-pix:#8fd3cf;--pay-pix-soft:#1a3332;--pay-debit:#a9c3e3;--pay-debit-soft:#1d2836;--scrim:rgba(0, 0, 0, 0.6);--shadow-card:0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 24px -16px rgba(0, 0, 0, 0.7);--shadow-pop:0 24px 48px -20px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.4);}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--radius-xs:4px;--radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;--sidebar-width:248px;--sidebar-mini:68px;--control-height:44px;--content-max:1240px;--font-serif:"Fraunces", "Iowan Old Style", Georgia, serif;--font-sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;--font-numeric:"Jost", "Futura", "Century Gothic", sans-serif;}
+.display-xl{font-family:var(--font-serif);font-size:64px;line-height:64px;font-weight:600;letter-spacing:-0.02em;}
+.title-page{font-family:var(--font-serif);font-size:34px;line-height:40px;font-weight:600;letter-spacing:-0.01em;}
+.title-section{font-family:var(--font-serif);font-size:21px;line-height:28px;font-weight:600;}
+.numeral{font-family:var(--font-serif);font-size:18px;line-height:22px;font-weight:400;font-style:italic;}
+.money-xl{font-family:var(--font-numeric);font-size:34px;line-height:40px;font-weight:400;letter-spacing:-0.01em;}
+.money-l{font-family:var(--font-numeric);font-size:22px;line-height:28px;font-weight:400;letter-spacing:0em;}
+.body{font-family:var(--font-sans);font-size:15px;line-height:22px;font-weight:400;}
+.body-strong{font-family:var(--font-sans);font-size:15px;line-height:22px;font-weight:600;}
+.small{font-family:var(--font-sans);font-size:13px;line-height:18px;font-weight:400;}
+.label{font-family:var(--font-sans);font-size:13px;line-height:18px;font-weight:600;}
+.eyebrow{font-family:var(--font-sans);font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.14em;}
+.button{font-family:var(--font-sans);font-size:14px;line-height:20px;font-weight:600;letter-spacing:0.01em;}
+.caption{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:500;}

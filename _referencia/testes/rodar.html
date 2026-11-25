@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Testes — MiranCloset</title>
+<style>
+  body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:#fdf5f7;color:#2c1520;margin:0;padding:24px;font-size:14px}
+  h1{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}
+  .sub{color:#a87090;font-size:13px;margin-bottom:18px}
+  .aviso{background:#fff;border:1px solid rgba(201,125,66,.3);border-left:3px solid #c97d42;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13px;line-height:1.6}
+  button{background:linear-gradient(135deg,#d4607f,#b03060);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  #placar{margin:18px 0;font-size:15px;font-weight:700}
+  .ok{color:#5daa7e}.ruim{color:#c94e6d}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;margin-top:10px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid rgba(210,90,130,.12);font-size:13px}
+  th{background:#fef0f4;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#a87090}
+  .falha{background:rgba(201,78,109,.06)}
+  iframe{width:100%;height:340px;border:1px solid rgba(210,90,130,.2);border-radius:10px;margin-top:18px;background:#fff}
+  code{background:#fef0f4;padding:1px 6px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+  <h1>Testes ponta a ponta</h1>
+  <div class="sub">Roda o app de verdade, pelas mesmas funções que os botões chamam.</div>
+
+  <div class="aviso">
+    Os testes criam a própria conta (<code>Teste Conta A</code>) e apagam ela no fim.
+    <strong>Não encostam nos dados de outras contas.</strong> No fim, o app pede para
+    escolher a conta de novo — é só entrar na sua normalmente.
+  </div>
+
+  <button id="btn" onclick="rodar()">▶ Rodar os testes</button>
+  <div id="placar"></div>
+  <div id="saida"></div>
+
+  <iframe id="app" src="../../index.html"></iframe>
+
+<script>
+async function rodar() {
+  const btn = document.getElementById('btn');
+  btn.disabled = true; btn.textContent = '⏳ Rodando...';
+  document.getElementById('placar').textContent = '';
+  document.getElementById('saida').innerHTML = '';
+
+  const ifr = document.getElementById('app');
+  await new Promise(r => { ifr.onload = r; ifr.src = '../../index.html?t=' + Date.now(); });
+  await new Promise(r => setTimeout(r, 700));
+
+  const w = ifr.contentWindow;
+  try {
+    await new Promise((ok, err) => {
+      const s = w.document.createElement('script');
+      s.src = './_referencia/testes/e2e.js?t=' + Date.now();
+      s.onload = ok; s.onerror = () => err(new Error('não consegui carregar e2e.js'));
+      w.document.head.appendChild(s);
+    });
+    const res = await w.rodarTestes();
+    mostrar(res);
+  } catch (e) {
+    document.getElementById('placar').innerHTML = '<span class="ruim">Erro: ' + e.message + '</span>';
+  }
+  btn.disabled = false; btn.textContent = '▶ Rodar de novo';
+}
+
+function mostrar(res) {
+  const tudoOk = res.falharam === 0;
+  document.getElementById('placar').innerHTML =
+    `<span class="${tudoOk ? 'ok' : 'ruim'}">${res.passaram}/${res.total} passaram</span>` +
+    (tudoOk ? ' ✅' : ` · <span class="ruim">${res.falharam} falharam</span>`);
+
+  let h = '<table><tr><th>Aba</th><th>Passaram</th><th>Situação</th></tr>';
+  for (const [nome, s] of Object.entries(res.porSuite)) {
+    const bom = s.ok === s.total;
+    h += `<tr class="${bom ? '' : 'falha'}"><td>${nome}</td><td>${s.ok}/${s.total}</td>` +
+         `<td class="${bom ? 'ok' : 'ruim'}">${bom ? '✅ ok' : '❌ falhou'}</td></tr>`;
+  }
+  h += '</table>';
+
+  if (res.falhas.length) {
+    h += '<table style="margin-top:14px"><tr><th>Falhas</th></tr>' +
+         res.falhas.map(f => `<tr class="falha"><td>${f}</td></tr>`).join('') + '</table>';
+  }
+  if (res.excecoes.length) {
+    h += '<table style="margin-top:14px"><tr><th>Exceções</th></tr>' +
+         res.excecoes.map(f => `<tr class="falha"><td>${f}</td></tr>`).join('') + '</table>';
+  }
+  document.getElementById('saida').innerHTML = h;
+}
+</script>
+</body>
+</html>

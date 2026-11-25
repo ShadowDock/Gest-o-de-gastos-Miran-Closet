@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mirancloset",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["_referencia/servidor-local.js"],
+      "port": 4178
+    }
+  ]
+}

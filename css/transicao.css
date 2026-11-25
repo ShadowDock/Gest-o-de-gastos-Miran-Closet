@@ -1,0 +1,118 @@
+/* ============================================================
+   TRANSICAO: ponte entre o layout antigo e o novo
+
+   Enquanto as telas vao sendo refeitas uma a uma, o CSS antigo
+   (app.css) continua carregado para as telas que ainda nao foram
+   convertidas. Este arquivo so desfaz o que o layout antigo fazia
+   no NIVEL DO SHELL, que agora quem manda e o mc-app.
+
+   Quando a ultima tela estiver convertida, este arquivo e o
+   app.css saem juntos do projeto.
+   ============================================================ */
+
+/* O fundo pontilhado rosa do tema antigo nao existe mais. */
+body::before { display: none !important; }
+
+/* O body deixa de ser o container do layout: quem organiza e o .mc-app. */
+body { display: block; }
+
+/* As <section> de cada aba agora moram dentro do .mc-main, que ja da
+   o respiro da pagina. Sem isso o espacamento fica dobrado. */
+.mc-main > .section {
+  padding: 0;
+  min-height: 0;
+  animation: none;
+}
+
+/* ESTE E O PONTO QUE FALTAVA.
+   Nas previas do design system os cards sao filhos DIRETOS do .mc-main,
+   entao o `gap` dele separa um do outro. Aqui cada aba ainda esta
+   embrulhada numa <section>, e era ela a filha do .mc-main: o gap caia
+   entre as sections (invisiveis, so uma aparece por vez) e os cards
+   dentro ficavam colados, com 0px entre eles.
+
+   A section ativa passa a ser a coluna flex que o .mc-main seria,
+   com o mesmo gap. Some junto com as <section> no fim da conversao. */
+/* So nas telas ja convertidas (classe mc-tela). As que ainda usam o
+   layout antigo tem margin-bottom proprio nos cards, e o gap somaria
+   em cima disso. Cada tela ganha a classe quando for convertida. */
+.mc-main > .section.active.mc-tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* O .main antigo reservava espaco para a sidebar fixa; agora a sidebar
+   esta no fluxo, dentro do flex do .mc-app. */
+.mc-main { margin-left: 0; }
+
+/* O app.css estiliza os campos pelo ELEMENTO (input[type=text], select,
+   textarea), o que vence .mc-input na especificidade e deixava o campo com
+   a cara antiga. Aqui devolvemos o controle ao design system, repetindo os
+   mesmos valores do bundle.css, so que com especificidade suficiente.
+   Some junto com o app.css no fim da conversao. */
+input[type=text].mc-input,
+input[type=number].mc-input,
+input[type=date].mc-input,
+input[type=password].mc-input,
+select.mc-select,
+textarea.mc-textarea {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  /* background-color, nunca o atalho `background`: o atalho apagaria a
+     setinha do select, que o bundle.css desenha com background-image. */
+  background-color: var(--surface-card);
+  color: var(--ink);
+  font: 400 15px/22px var(--font-sans);
+}
+textarea.mc-textarea { height: auto; padding: 10px 14px; }
+/* e o padding da direita precisa voltar, senao o texto da opcao passa
+   por baixo da setinha */
+select.mc-select { padding-right: 36px; }
+
+input[type=text].mc-input:focus,
+input[type=number].mc-input:focus,
+input[type=date].mc-input:focus,
+input[type=password].mc-input:focus,
+select.mc-select:focus,
+textarea.mc-textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+/* na busca, o icone fica dentro do campo: o texto precisa comecar
+   depois dele. O padding de cima volta a valer por causa do seletor
+   por elemento, entao precisa ser repetido com a mesma forca. */
+.mc-search input[type=text].mc-input { padding-left: 42px; }
+
+/* dentro de um mc-input-group quem desenha a moldura e o grupo */
+.mc-input-group input.mc-input {
+  border: 0;
+  box-shadow: none;
+  height: 100%;
+  padding-left: 6px;
+}
+
+/* O app.css estiliza o ELEMENTO label (maiusculas, 10.5px, letter-spacing).
+   No design system quem rotula e o .mc-label dentro do <label class="mc-field">,
+   e ele nao redefine text-transform nem letter-spacing: os dois eram herdados
+   e o formulario inteiro saia em caixa alta. Some junto com o app.css. */
+label.mc-field {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* O app.css antigo pinta TODO <label> de uppercase. O botao de importar
+   JSON e um <label> (precisa envolver o input de arquivo), entao ele saia
+   gritando "IMPORTAR JSON" ao lado de "Exportar JSON". */
+label.mc-btn {
+  text-transform: none;
+  letter-spacing: normal;
+}

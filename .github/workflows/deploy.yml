@@ -1,0 +1,58 @@
+name: Publicar no GitHub Pages
+
+# Toda vez que algo entra na branch principal, este fluxo carimba a versao
+# nos arquivos e publica. O carimbo e o que faz o navegador da loja perceber
+# que existe versao nova: o service worker so e considerado "novo" pelo
+# navegador se o ARQUIVO mudar.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Carimbar a versao
+        run: |
+          BUILD="${GITHUB_SHA::7}"
+          DATA="$(TZ=America/Sao_Paulo date +'%d/%m/%Y %H:%M')"
+          echo "Publicando build $BUILD de $DATA"
+          sed -i "s/__BUILD__/$BUILD/g"        sw.js js/versao.js index.html
+          sed -i "s|__BUILD_DATA__|$DATA|g"    js/versao.js
+          grep -n "VERSAO =" sw.js
+          grep -n "APP_BUILD" js/versao.js
+
+      - name: Preparar os arquivos do site
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '_site' \
+            --exclude '_referencia' \
+            --exclude '_design' \
+            --exclude '.claude'
+          ls -la _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

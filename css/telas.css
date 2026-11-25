@@ -1,0 +1,292 @@
+/* ============================================================
+   TELAS: o que cada tela convertida precisa alem do bundle.css
+
+   Regra: nada de hex nem px solto. Só tokens (var(--...)) e as
+   classes mc-* do design system. Este arquivo guarda apenas a
+   cola entre o markup das prévias e o comportamento que o
+   JavaScript do app já espera (ids, classes hidden/show/shake).
+   ============================================================ */
+
+/* ---------- LOGIN ----------
+   O JS liga e desliga a tela com a classe .hidden e mostra o erro
+   com .show no #lg-err, então as regras ficam presas ao id. */
+#login-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: auto;
+  background: var(--surface-ground);
+}
+#login-ov.hidden { display: none; }
+
+#login-ov .mc-login { min-height: 100vh; }
+
+#lg-err { display: none; }
+#lg-err.show { display: flex; }
+
+/* o JS adiciona a classe .shake no bloco do formulário */
+#login-box.shake { animation: mc-shake .4s; }
+
+/* Abaixo de 860px a arte lateral sai e sobra só o formulário. */
+@media (max-width: 860px) {
+  #login-ov .mc-login { grid-template-columns: 1fr; }
+  #login-ov .mc-login__art { display: none; }
+  #login-ov .mc-login__form { padding: var(--space-8) var(--space-6); }
+}
+
+/* ---------- CONTAS ----------
+   Tela cheia de seleção de conta, ligada e desligada pela classe .hidden. */
+#conta-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: auto;
+  background: var(--surface-ground);
+}
+#conta-overlay.hidden { display: none; }
+
+.conta-topo {
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--line);
+}
+.conta-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .conta-topo { padding: var(--space-6) var(--space-5); }
+  .conta-wrap { padding: var(--space-8) var(--space-5); }
+}
+
+/* ---------- SHELL ----------
+   O rodapé da sidebar mostra versão e estado de conexão. */
+.mc-version .mc-conexao { color: var(--success); }
+.mc-version .mc-conexao.off { color: var(--warning); }
+
+/* A barra da conta é clicável (troca de conta). */
+.mc-account { cursor: pointer; }
+
+/* ---------- NOVA VENDA ----------
+   Os dois lugares de aviso sao divs fixas no HTML (uma acima de
+   "Adicionar ao carrinho", outra acima de "Finalizar venda"). Vazias
+   elas tem altura zero, mas continuam contando como filha do flex e
+   somando um gap. Fora do fluxo enquanto nao ha aviso. */
+#venda-alert:empty,
+#venda-alert-final:empty { display: none; }
+
+/* ---------- MODAIS ----------
+   Tres caixas usam a mesma mecanica: o JS liga e desliga com a classe
+   .open no veu. O veu vem do app.css antigo, escuro e com desfoque;
+   aqui ele vira o tom do design. O cartao de dentro e o .mc-modal
+   (confirmacao) ou .mc-modal--form (entrada do fiado, condicional
+   que vira venda), sem alteracao. */
+.mo {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: none;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--scrim);
+  /* o veu antigo desfocava o fundo; o do design e so o tom */
+  backdrop-filter: none;
+  overflow: auto;
+}
+.mo.open { display: grid; }
+.mo .mc-modal { animation: mc-mo-in .18s ease-out; }
+/* So transform na entrada. Se a animacao nao rodar (aba em segundo
+   plano, "reduzir movimento"), o elemento continua visivel: animar
+   opacidade deixaria a caixa invisivel quando a animacao travasse. */
+@keyframes mc-mo-in {
+  from { transform: translateY(8px) scale(.98); }
+  to   { transform: none; }
+}
+
+/* ---------- AVISOS (TOAST) ----------
+   Empilham no canto de baixo, o mais novo embaixo. A linha fina do
+   rodape encolhe junto com os 3 segundos. */
+#toastWrap {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 12000;
+  pointer-events: none;
+}
+#toastWrap .mc-toast {
+  pointer-events: auto;
+  animation: mc-toast-in .25s cubic-bezier(.34, 1.3, .64, 1);
+}
+#toastWrap .mc-toast.is-out { animation: mc-toast-out .25s ease forwards; }
+#toastWrap .mc-toast__timer { animation: mc-toast-timer 3s linear forwards; }
+
+@keyframes mc-toast-in {
+  from { transform: translateY(10px) scale(.96); }
+  to   { transform: none; }
+}
+@keyframes mc-toast-out {
+  to { opacity: 0; transform: translateY(6px); }
+}
+@keyframes mc-toast-timer {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@media (max-width: 430px) {
+  #toastWrap { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); }
+}
+
+/* ============================================================
+   TABELAS DO APP: MAIS COLUNAS DO QUE AS DAS PREVIAS
+
+   As previas do design mostram 3 ou 4 linhas de exemplo com nomes
+   curtos. As telas de verdade tem mais colunas (e nomes longos), e
+   com o respiro cheio da tabela do design a ultima coluna, a das
+   acoes, caia fora da largura do card e virava rolagem horizontal.
+
+   Aqui o respiro encolhe e alguns textos passam a poder quebrar em
+   duas linhas. Cada tela converted entra nesta lista.
+   ============================================================ */
+#cart-body .mc-table th,  #cart-body .mc-table td,
+#est-table .mc-table th,  #est-table .mc-table td,
+#cond-table .mc-table th, #cond-table .mc-table td {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+#cart-body .mc-table th:first-child,  #cart-body .mc-table td:first-child,
+#est-table .mc-table th:first-child,  #est-table .mc-table td:first-child,
+#cond-table .mc-table th:first-child, #cond-table .mc-table td:first-child {
+  padding-left: var(--space-5);
+}
+#cart-body .mc-table th:last-child,  #cart-body .mc-table td:last-child,
+#est-table .mc-table th:last-child,  #est-table .mc-table td:last-child,
+#cond-table .mc-table th:last-child, #cond-table .mc-table td:last-child {
+  padding-right: var(--space-5);
+}
+/* o espacejamento das maiusculas do cabecalho e o que ainda sobrava */
+#cart-body .mc-table th,
+#est-table .mc-table th,
+#cond-table .mc-table th { letter-spacing: .06em; }
+
+/* ---------- CARRINHO DA NOVA VENDA ---------- */
+/* o nome da peca pode usar duas linhas; sem uma largura declarada o
+   navegador espremia ate quatro para dar espaco aos numeros */
+#cart-body .mc-table .cell-stack > span { white-space: normal; }
+#cart-body .mc-table th:first-child { width: 42%; }
+/* desconto do item, na linha de baixo do nome */
+#cart-body .cell-stack .is-disc { color: var(--success); font-weight: 600; }
+
+/* ---------- TABELA DO ESTOQUE ---------- */
+#est-table .mc-table td.strong { white-space: normal; }
+/* a cor fica na mesma linha; so os tamanhos quebram quando sao muitos */
+#est-table .mc-colorline { flex-wrap: nowrap; align-items: flex-start; }
+#est-table .mc-colorline .mc-color { flex: none; padding-top: 4px; }
+#est-table .mc-colorline .mc-sizes { flex-wrap: wrap; }
+
+/* ---------- LISTA DE CONDICIONAIS ---------- */
+/* a coluna Itens lista uma peca por linha e pode quebrar; o nome da
+   cliente nao, que o do seu lado ja segura a largura */
+#cond-table .cell-stack > span { white-space: normal; }
+/* os botoes de acao ficam numa linha so: deixar quebrar fazia a coluna
+   pedir menos espaco, e ai os quatro botoes viravam duas fileiras */
+#cond-table .actions { flex-wrap: nowrap; justify-content: flex-end; }
+/* a pilula do prazo nunca parte no meio ("2d de / atraso") */
+#cond-table .mc-due { white-space: nowrap; }
+
+/* ---------- CADERNETAS DO FIADO ----------
+   Na linha da entrada ha dois botoes: editar e remover. O design so
+   previa o de remover, que fica vinho no hover. O lapis nao e
+   destrutivo, entao recebe o hover neutro. */
+#fiado-lista .mc-tab__entry button.is-edit:hover {
+  color: var(--ink);
+  background: var(--surface-linen);
+}
+/* o selo de situacao nunca parte no meio */
+#fiado-lista .mc-tab__head .mc-badge { white-space: nowrap; }
+
+/* ---------- ENCOMENDAS ----------
+   O formulario e um <details>: o cabecalho do card e o <summary>, que
+   abre e fecha. O triangulo nativo do navegador sai de cena e no lugar
+   fica o chevron do design, que gira ao abrir. */
+#enc-form-card > summary {
+  list-style: none;
+  cursor: pointer;
+}
+#enc-form-card > summary::-webkit-details-marker { display: none; }
+#enc-form-card > summary::marker { content: ''; }
+#enc-form-card .mc-chevron {
+  transition: transform .18s ease;
+  color: var(--ink-muted);
+}
+#enc-form-card[open] > summary .mc-chevron { transform: rotate(180deg); }
+/* o cabecalho fechado nao deve deixar uma linha solta embaixo */
+#enc-form-card:not([open]) > summary { border-bottom: none; }
+
+/* aviso vazio nao abre buraco no formulario */
+#enc-alert:empty { display: none; }
+
+/* a barra de filtros e o contador da lista */
+#enc-barra { margin-bottom: calc(var(--space-2) * -1); }
+
+/* o ticket: a pilula de prazo e as etiquetas nunca partem no meio */
+#enc-lista .mc-due,
+#enc-lista .mc-order__value small { white-space: nowrap; }
+/* o nome da cliente pode quebrar, e e ele que cede espaco para o
+   selo de status e o contador de prazo */
+#enc-lista .mc-order__who { min-width: 0; }
+/* "1 un." e uma unidade so: nunca parte entre o numero e a palavra */
+#enc-lista .mc-order__spec > .mc-muted { white-space: nowrap; }
+
+/* ---------- HISTÓRICO DE VENDAS ----------
+   A faixa de numeros so existe depois do primeiro render; vazia ela
+   desenharia uma pilula linho sem nada dentro. */
+#hist-stats:empty { display: none; }
+
+/* a linha de filtros termina no botao Limpar, que fica na altura dos
+   campos e nao estica junto com eles */
+#hist-filtros > .mc-btn { align-self: end; }
+
+/* O nome da peca pode ser longo e e a coluna que tem mais espaco para
+   ceder; cliente, data e valores nunca partem. */
+#hist-table td:nth-child(3) .cell-stack > span { white-space: normal; }
+#hist-table .mc-badge { white-space: nowrap; }
+
+/* ---------- RELATÓRIOS ----------
+   A linha do período termina no botão, que fica na altura dos campos
+   e não estica junto com eles. */
+#rel-filtros > .mc-btn { align-self: flex-end; }
+
+/* O livro-caixa do relatório tem quatro números grandes lado a lado.
+   Sem isso o valor empurra a célula vizinha quando passa de milhão. */
+#rel-content .mc-ledger__cell { min-width: 0; }
+#rel-content .mc-ledger .mc-money { max-width: 100%; }
+
+/* O nome do produto no ranking pode ser longo: ele cede, os números não. */
+#rel-content .mc-rank__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rel-content .mc-rank__units,
+#rel-content .mc-rank__val { white-space: nowrap; }
+
+/* A etiqueta da forma de pagamento nunca parte no meio da barra */
+#rel-content .mc-share .mc-badge { white-space: nowrap; }
+
+/* ---------- CONFIGURAÇÕES ----------
+   Os cards ficam em duas colunas, e dentro deles os quatro quadros do
+   resumo dividem a largura da metade. Abaixo de 1180px a metade já não
+   comporta quatro, então viram 2x2. */
+@media (max-width: 1180px) {
+  #sec-config .mc-tiles { grid-template-columns: 1fr 1fr; }
+}
+
+/* o avatar usa as variacoes do design system, as mesmas da barra
+   lateral e da troca de conta: a letra ja vem com o contraste certo,
+   aqui so falta ele nao encolher ao lado do nome */
+#config-conta-info .mc-avatar { flex: none; }
+
+/* o ID e a chave de armazenamento podem ser longos e não quebram:
+   ganham rolagem própria em vez de esticar o card */
+#sec-config .mc-code { overflow-wrap: anywhere; }
+
+/* a linha de créditos fecha a tela, discreta */
+#sec-config > .mc-hint { padding-top: var(--space-2); }

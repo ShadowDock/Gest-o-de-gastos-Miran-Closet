@@ -1,0 +1,161 @@
+/* ============================================================
+   RESPONSIVIDADE
+
+   O bundle.css do design system nao tem nenhuma media query: ele
+   entrega a classe .mc-side--mini e as grades fixas, e deixa para a
+   aplicacao decidir quando trocar. Este arquivo faz essa parte.
+
+   Degraus:
+     > 1180px  layout cheio, 4 colunas
+     <= 1180px cards em 2 colunas, split vira uma coluna
+     <= 900px  sidebar so com icones (68px)
+     <= 680px  tudo em 1 coluna, cabecalho empilhado
+     <= 420px  respiro menor, para caber no celular
+   ============================================================ */
+
+/* ---------- 1180px: as grades de 4 viram 2 ---------- */
+@media (max-width: 1180px) {
+  .mc-ledger   { grid-template-columns: 1fr 1fr; }
+  .mc-grid-4   { grid-template-columns: 1fr 1fr; }
+  .mc-split    { grid-template-columns: 1fr !important; }
+
+  /* Os formularios declaram a grade no proprio elemento (style="..."),
+     que vence qualquer classe. Para a coluna encolher mesmo, estas
+     regras precisam do !important. Em telas medias, duas colunas. */
+  .mc-form-grid { grid-template-columns: 1fr 1fr !important; }
+  .mc-span-2, .mc-span-4 { grid-column: 1 / -1 !important; }
+
+  /* com 2 colunas, a hairline vertical do livro-caixa vira horizontal
+     nas celulas de baixo */
+  .mc-ledger__cell:nth-child(3),
+  .mc-ledger__cell:nth-child(4) { border-top: 1px solid var(--line); }
+  .mc-ledger__cell:nth-child(3) { border-left: 0; }
+}
+
+/* ---------- 900px: sidebar so com icones ----------
+   A classe .mc-side--mini e aplicada pelo JS (ver mcui.js). A largura
+   tambem entra aqui para a pagina nao dar um pulo antes do JS rodar. */
+@media (max-width: 900px) {
+  .mc-side { width: var(--sidebar-mini); }
+  .mc-main { padding: var(--space-6) var(--space-5) var(--space-8); }
+}
+
+/* ---------- 680px: uma coluna ---------- */
+@media (max-width: 680px) {
+  .mc-ledger   { grid-template-columns: 1fr; }
+  .mc-grid-4   { grid-template-columns: 1fr; }
+  .mc-grid-3   { grid-template-columns: 1fr; }
+  .mc-grid-2   { grid-template-columns: 1fr; }
+
+  /* no celular, um campo por linha */
+  .mc-form-grid { grid-template-columns: 1fr !important; }
+
+  /* As 4 etapas da venda somam 527px numa linha so: no celular elas
+     quebram, e o fio que liga uma a outra sai (ligacao pendurada no
+     comeco da linha de baixo nao quer dizer nada). */
+  .mc-steps { flex-wrap: wrap; row-gap: var(--space-3); }
+  .mc-step + .mc-step::before { display: none; }
+
+  /* com 1 coluna, toda celula do livro-caixa separa por cima */
+  .mc-ledger__cell + .mc-ledger__cell {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* titulo em cima, botoes embaixo, ocupando a largura */
+  .mc-page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .mc-page-head .mc-row { width: 100%; flex-wrap: nowrap; }
+  /* min-width:0 deixa os botoes encolherem e dividirem a linha em vez de
+     empilharem, que no celular comia metade da tela antes do conteudo */
+  .mc-page-head .mc-row .mc-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+  .mc-page-head .mc-row .mc-btn span { overflow: hidden; text-overflow: ellipsis; }
+  .mc-page-head h1 { font-size: 27px; line-height: 32px; }
+
+  /* tabela rola na horizontal em vez de espremer as colunas */
+  .mc-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mc-table { min-width: 560px; }
+
+  .mc-card__head { flex-wrap: wrap; gap: var(--space-2); }
+  .mc-card__foot { flex-wrap: wrap; }
+
+  /* CONFIGURAÇÕES: no celular o avatar sobe para cima do nome em vez de
+     espremer a coluna de texto, que quebrava o ID no meio. O nowrap vem
+     de um style inline, por isso o !important. */
+  #config-conta-info .mc-row { flex-wrap: wrap !important; }
+
+  /* RELATÓRIOS: a linha da Proporcao e uma grade de 110px + barra +
+     valor. No celular nao sobra largura para a barra, que sumia, e a
+     porcentagem quebrava em duas linhas. Aqui a linha vira tres
+     andares: etiqueta e valor em cima, barra no meio, porcentagem
+     embaixo, cada um ocupando a largura toda que precisa. */
+  /* minmax(0,...) deixa a coluna da etiqueta encolher de verdade: com
+     1fr puro ela nunca fica menor que a etiqueta inteira, e a linha
+     empurrava a barra e o valor para fora do card. */
+  .mc-share { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2); }
+  /* o #rel-content do telas.css prende a etiqueta em nowrap para ela nao
+     partir no desktop; aqui ela precisa poder quebrar, entao a regra
+     precisa do mesmo peso */
+  #rel-content .mc-share > .mc-badge { white-space: normal; }
+  .mc-share > .mc-badge { grid-column: 1; grid-row: 1; }
+  .mc-share > .mc-meter { grid-column: 1 / -1; grid-row: 2; }
+  .mc-share__val { grid-column: 2; grid-row: 1; }
+  .mc-share__pct { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+  /* os dois vaos que empurram a porcentagem no desktop nao servem aqui */
+  .mc-share > span:empty { display: none; }
+
+  /* RANKING: na largura do celular o nome encolhia ate sumir, porque ele
+     e quem cede espaco. Aqui a linha vira dois andares: posicao e nome
+     em cima, unidades e valor embaixo, alinhados com o nome. */
+  .mc-rank li { flex-wrap: wrap; row-gap: var(--space-2); }
+  .mc-rank__name { flex: 1 1 calc(100% - 48px); white-space: normal; overflow: visible; }
+  .mc-rank__units { margin-left: calc(32px + var(--space-4)); }
+  .mc-rank__val { margin-left: auto; width: auto; }
+
+  /* ENCOMENDAS: no ticket, o valor desce para baixo da peca em vez de
+     disputar a largura com ela. Em duas colunas o nome da peca quebrava
+     no meio ("Vestido longo / cetim") e o "1 un." partia do numero. */
+  .mc-order__body { grid-template-columns: 1fr; }
+  .mc-order__value { text-align: left; }
+}
+
+/* ---------- 420px: celular pequeno ---------- */
+@media (max-width: 420px) {
+  .mc-main { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .mc-card { padding: var(--space-5); }
+  .mc-page-head h1 { font-size: 24px; line-height: 30px; }
+}
+
+/* ---------- BOTOES NUNCA COLADOS ----------
+   O .mc-row do design ja tem gap, mas quando os botoes quebram de
+   linha o espaco vertical some. Garante os dois sentidos. */
+.mc-row { flex-wrap: wrap; row-gap: var(--space-2); }
+.mc-page-head .mc-row { gap: var(--space-5); }
+.mc-card__foot { gap: var(--space-3); }
+
+/* ---------- NUMEROS LONGOS ----------
+   O ajuste fino de tamanho e feito no JS (ajustarValores), que so
+   diminui quando precisa. Aqui fica a rede de seguranca: a celula
+   nunca deixa o numero vazar para a vizinha. */
+.mc-ledger__cell,
+.mc-kpi__body { min-width: 0; overflow: hidden; }
+/* nada de max-width aqui: o elemento precisa poder ficar maior que o
+   pai para o ajustarValores conseguir medir o excesso e encolher. */
+
+/* O balao de valor da barra do grafico nunca escapa do card, mesmo
+   com um numero muito grande. */
+.mc-bar__tip {
+  max-width: min(42vw, 200px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

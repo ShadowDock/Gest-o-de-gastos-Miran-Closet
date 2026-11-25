@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dia">
+<head><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components/bundle.css"><script src="../components/bundle.js"></script>
+<meta charset="utf-8">
+<title>Miran Closet</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface-ground); color: var(--ink); overflow: hidden; }
+  .cover { position: relative; height: 300px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 300px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 300px; }
+  .brand { fill: var(--brand); }
+  .sand { fill: var(--surface-sand); }
+  .deep { fill: var(--contrast); }
+  .coral { fill: var(--coral); }
+  .cut { fill: var(--surface-ground); }
+  .blk { rx: var(--radius-md); }
+  .words { position: absolute; left: var(--space-8); bottom: var(--space-8); max-width: 440px; }
+  .name { margin: 0; display: inline-block; padding: 14px 18px; border-radius: var(--radius-md); background: var(--logo-ground); line-height: 0; }
+  .name img { display: block; width: 330px; height: auto; }
+  .tag { margin: var(--space-3) 0 0 4px; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 300" width="480" height="300">
+<!--
+  blocks      brand 160×256 slab bled off the top (the logo red, largest) · surface-sand 144×176 (the beige of the posts) · contrast 144×232 bleeding off the right edge · coral only as the spark — ≈35% of 960×300
+  arrangement one tall red slab with two satellites, bottoms on one line space-8 above the edge, space-4 gutters
+  pattern     literal motif: the four-point spark from the Black Week post (README: "o brilho ✦") — one large coral spark bridging red and sand, one cut out of the ink block in surface-ground, one small coral on the ground
+  scales      sides in space-4 multiples; gutters space-4; corners radius-md; spark sizes 128 / 48 / 24 (space-8 multiples and space-6)
+-->
+<rect class="brand blk" x="16" y="-16" width="160" height="284" rx="16"/>
+<rect class="sand blk" x="192" y="92" width="144" height="176" rx="16"/>
+<rect class="deep blk" x="352" y="36" width="144" height="232" rx="16"/>
+<path class="coral" transform="translate(120 36) scale(5.33)" d="M12 1.5c.5 6.6 3.9 10 10.5 10.5-6.6.5-10 3.9-10.5 10.5C11.5 15.9 8.1 12.5 1.5 12 8.1 11.5 11.5 8.1 12 1.5z"/>
+<path class="cut" transform="translate(400 64) scale(2)" d="M12 1.5c.5 6.6 3.9 10 10.5 10.5-6.6.5-10 3.9-10.5 10.5C11.5 15.9 8.1 12.5 1.5 12 8.1 11.5 11.5 8.1 12 1.5z"/>
+<path class="coral" transform="translate(352 6)" d="M12 1.5c.5 6.6 3.9 10 10.5 10.5-6.6.5-10 3.9-10.5 10.5C11.5 15.9 8.1 12.5 1.5 12 8.1 11.5 11.5 8.1 12 1.5z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name"><img src="../assets/Logos/miran-closet-vermelho.png" alt="Miran Closet"></h1>
+<p class="tag">A loja inteira, com o mesmo cuidado da vitrine.</p>
+</div>
+</div>
+</body>
+</html>
